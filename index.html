@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Validation Form</title>
+  <style>
+    input { display: block; margin: 5px 0; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <form onsubmit="return validateForm()">
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <label>Password:</label>
+    <input type="password" id="pass">
+
+    <label>Confirm Password:</label>
+    <input type="password" id="cpass">
+
+    <button type="submit">Submit</button>
+
+    <p id="msg" class="error"></p>
+  </form>
+
+  <script>
+    function validateForm() {
+      const name  = document.getElementById("name").value.trim();
+      const pass  = document.getElementById("pass").value;
+      const cpass = document.getElementById("cpass").value;
+      const msg   = document.getElementById("msg");
+
+      if (name === "") {
+        msg.textContent = "Name is required";
+        return false;
+      }
+      if (pass === "") {
+        msg.textContent = "Password is required";
+        return false;
+      }
+      if (pass !== cpass) {
+        msg.textContent = "Passwords do not match";
+        return false;
+      }
+
+      msg.textContent = "";
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</body>
+</html>
